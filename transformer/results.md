@@ -14,11 +14,11 @@
 
 공통: 2편과 같은 모델, SentencePiece unigram vocab 8000, max_tokens 60, warmup 2000, greedy, epoch당 약 16초
 
-| 실험 | best epoch | best val loss (ppl) | test | 어절 BLEU | subword BLEU | chrF |
-|---|---|---|---|---|---|---|
-| 15 epoch | 15 | 3.730 (41.7) | 전체 2000 | 1.2 | 4.5 | - |
-| 15 epoch | 15 | 3.730 (41.7) | 60조각 이하 1820 | 1.3 | 4.8 | - |
-| 40 epoch | 34 | 3.702 (40.5) | 60조각 이하 1820 | 1.5 | 5.6 | 14.5 |
+| 실험 | best epoch | best val loss (ppl) | test | 어절 BLEU | subword BLEU | **ko-mecab BLEU** | chrF |
+|---|---|---|---|---|---|---|---|
+| 15 epoch | 15 | 3.730 (41.7) | 전체 2000 | 1.2 | 4.5 | - | - |
+| 15 epoch | 15 | 3.730 (41.7) | 60조각 이하 1820 | 1.3 | 4.8 | - | - |
+| 40 epoch | 34 | 3.702 (40.5) | 60조각 이하 1820 | 1.5 | 5.6 | **9.3** | 14.5 |
 
 ### 관찰
 - test를 60조각 이하로 걸러도 BLEU가 거의 같음 (1.2→1.3) → 긴 문장·번역 잘림은 주원인이 아님
@@ -26,6 +26,8 @@
 - 번역은 한국어로 자연스럽지만 원문과 뜻이 다름(지어내기), 반복("궤도에 있는 궤도에…"), 드문 단어 틀림("하누카")
 - 40 epoch: val loss가 15 epoch 이후 3.70~3.73에서 정체, train loss만 계속 감소 → 데이터 부족이 한계. 25 epoch 더 학습해도 BLEU +0.2 / +0.8
 - chrF 14.5: 조사 차이에 너그러운 글자 단위 지표로도 낮음 → 지표 탓이 아니라 번역 품질 자체가 낮음
+- ko-mecab BLEU(sacrebleu `tokenize="ko-mecab"`, 한국어 BLEU의 표준)가 9.3: 어절 BLEU 1.5보다 6배 높음 → 어절 단위는 한국어를 크게 과소평가. 그래도 10 미만이라 품질은 낮음. 보고서 대표 점수로 사용
+- 측정 메모: 어절·subword BLEU는 직접 구현 함수, chrF·ko-mecab은 sacrebleu. 번역 결과는 집 컴퓨터 `enko_outs_refs.json`에 저장
 - 쉬운 예시: "The government announced a new economic policy today." → "정부는 오늘 새로운 경제 정책을 발표했다." (완벽)
 
 ### 남은 할 일
