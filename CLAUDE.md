@@ -1,0 +1,43 @@
+# CLAUDE.md
+
+## 답변 방식
+- 한국어로, 결론 먼저, 단계마다 짧게 설명
+- 코드는 주석을 달아서. 노트북은 직접 실행해 확인한 뒤 전달
+- 확인한 것과 확인하지 않은 것(추정)을 구분해서 말하기
+
+## 나와 작업 환경
+- 가천대 인공지능학과 학생. 딥러닝 과제·공부 중 (ResNet-18, Grad-CAM, U-Net → Transformer → ViT)
+- 집 컴퓨터: Windows, RTX 5080, 작업 폴더 C:\Users\Aragorn_II\Desktop\ML
+  - 가상환경 .venv (Python 3.12, PyTorch 2.11 cu128, numpy, matplotlib, sentencepiece, sacrebleu[ko])
+- 밖에서는 노트북 → VS Code 원격 터널(home-5080)로 집 GPU를 씀. 코드·pip·데이터 다운로드는 전부 집 컴퓨터에서 실행됨
+- Claude는 클라우드에서 돌아서 집 컴퓨터 파일을 직접 못 봄. 노트북은 Google Drive(Colab 폴더)로 전달하고, 학습은 사용자가 집에서 돌림
+- 실험 결과 기록: transformer/results.md
+
+## 데이터 저장 규칙 (집 컴퓨터, Windows)
+
+- 모든 데이터는 C:\Users\Aragorn_II\Desktop\ML\data 아래에 모음
+  - data\MNIST, data\oxford-iiit-pet, data\stanford40
+  - data\multi30k: Transformer 2편 (train/val/test.jsonl)
+  - data\koen: Transformer 3편·3-1편 (korean-english-park 원문 + SentencePiece 모델 sp_en/sp_ko_8000_all.model, .vocab)
+- 노트북은 ML\코랩 코드 에 있고, 체크포인트(.pt)와 결과 파일(json, png)은 노트북과 같은 폴더에 저장됨
+  - best_transformer.pt (2편), best_transformer_enko.pt (3편, 3-1편이 불러옴)
+
+## 주의: 코랩 코드를 로컬로 가져올 때
+- C:\content 폴더가 있어서, Windows에서는 os.path.isdir("/content")가 True가 됨
+  → 코랩인 줄 알고 데이터를 C:\content에 저장하는 문제가 있었음
+- 그래서 코랩 판별은 이렇게 씀:
+  data_dir = "/content/xxx" if os.path.isdir("/content") and os.name != "nt" else "C:/Users/Aragorn_II/Desktop/ML/data/xxx"
+- 경로에 한글이 있으면 SentencePiece가 실패할 수 있음 → 데이터 경로는 ML\data처럼 한글 없는 곳으로
+- SentencePiece 모델은 새로 학습하지 말고 3편에서 만든 것을 그대로 써야 함 (조각 번호가 달라지면 체크포인트와 안 맞음)
+- C:\content에 예전 복사본이 남아 있지만 지금은 안 씀 (지워도 됨)
+
+## 코드 작성 시 주의
+- 모델과 입력은 같은 device로 (예: Sorter(CFG).to(device))
+- Jupyter의 %pip 줄 끝에 주석을 달지 않기 (pip에 그대로 넘어가 에러)
+- 한국어 BLEU는 sacrebleu tokenize="ko-mecab"을 대표 점수로, chrF를 함께 보고
+
+## Transformer 노트북 (ML\코랩 코드)
+1. transformer_all_in_one.ipynb: Attention → Encoder, 장난감 정렬(Sorter), Pre-LN/Post-LN, ViT 연결
+2. transformer_2_translation.ipynb: 독→영 (Multi30k), encoder-decoder, d=256, h=8, d_ff=1024, N=3, greedy
+3. transformer_3_en2ko.ipynb: 영→한 (korean-parallel-corpora 뉴스), SentencePiece unigram 8000, max_tokens 60
+4. transformer_3_1_en2ko_beam.ipynb: 3편 모델을 불러와 greedy vs beam search(beam 4, α=0.6) 비교
