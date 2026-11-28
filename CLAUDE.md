@@ -11,6 +11,8 @@
   - 가상환경 .venv (Python 3.12, PyTorch 2.11 cu128, numpy, matplotlib, sentencepiece, sacrebleu[ko])
 - 밖에서는 노트북 → VS Code 원격 터널(home-5080)로 집 GPU를 씀. 코드·pip·데이터 다운로드는 전부 집 컴퓨터에서 실행됨
 - Claude는 클라우드에서 돌아서 집 컴퓨터 파일을 직접 못 봄. 노트북은 Google Drive(Colab 폴더)로 전달하고, 학습은 사용자가 집에서 돌림
+- **이 대화창(Transformer 공부)에서 만드는 노트북은 Colab 형식으로 만든다.** VS Code·로컬 경로로 바꾸는 건 다른 대화창에서 함
+  - 대신 데이터 폴더 구조는 아래 저장 규칙과 같게 맞춤 (예: Colab `/content/data/koen` ↔ 로컬 `ML\data\koen`, 체크포인트·결과 파일은 노트북과 같은 폴더)
 - 실험 결과 기록: transformer/results.md
 
 ## 데이터 저장 규칙 (집 컴퓨터, Windows)
