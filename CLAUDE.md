@@ -43,3 +43,7 @@
 2. transformer_2_translation.ipynb: 독→영 (Multi30k), encoder-decoder, d=256, h=8, d_ff=1024, N=3, greedy
 3. transformer_3_en2ko.ipynb: 영→한 (korean-parallel-corpora 뉴스), SentencePiece unigram 8000, max_tokens 60
 4. transformer_3_1_en2ko_beam.ipynb: 3편 모델을 불러와 greedy vs beam search(beam 4, α=0.6) 비교
+5. transformer_4_upper_bound.ipynb: NLLB-600M으로 뉴스 test 상한 재기 (13.1), 정답 품질 분석
+6. transformer_4_1_clean_retrain.ipynb: 데이터 정리 후 재학습 (효과 없음, 9.4 → 9.4)
+7. transformer_5_opus100.ipynb: OPUS-100 100만 쌍 + 뉴스로 base 모델 학습, FLORES-101 devtest로 평가 (진행 중)
+- 보고서: transformer/report.md (가설별 실험 과정), 숫자 기록: transformer/results.md
