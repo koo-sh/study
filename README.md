@@ -52,6 +52,7 @@
 | 주차 | 내용 | 폴더 |
 |---|---|---|
 | 0 | 파이썬 클래스 + NumPy (1~3일차) | [`week0/`](week0/) |
+| ViT | ViT 논문 구현, CIFAR-10 비교, Stanford40 fine-tuning, 시각화 (4일) | [`vit/`](vit/) |
 
 ## 자료
 - 이론: 모두를 위한 딥러닝 시즌1 https://www.youtube.com/playlist?list=PLlMkM4tgfjnLSOjrEJN31gZATbcj_MpUm
