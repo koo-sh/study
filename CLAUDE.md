@@ -15,6 +15,24 @@
   - 대신 데이터 폴더 구조는 아래 저장 규칙과 같게 맞춤 (예: Colab `/content/data/koen` ↔ 로컬 `ML\data\koen`, 체크포인트·결과 파일은 노트북과 같은 폴더)
 - 실험 결과 기록: transformer/results.md
 
+## 작업 흐름 (Transformer 공부 때 정한 방식, 다른 공부 대화창도 똑같이)
+1. **노트북은 클라우드 대화창이 Colab 형식으로 만든다.** 데이터 폴더 구조는 아래 저장 규칙과 같게 (`/content/data/xxx` ↔ `ML\data\xxx`)
+2. **전달 전에 클라우드에서 작은 설정(데이터 일부, 작은 모델, 1 epoch)으로 처음부터 끝까지 실행해 확인**한다. 큰 학습은 클라우드에서 돌리지 않는다 (사용자가 집 GPU로 돌림)
+3. **Google Drive Colab 폴더(parentId 1r2CWswIAoPB41yP1CLDRNLnMn4L7a0yk)에 올리고 Colab 링크**를 준다
+4. **집 컴퓨터 실행은 "VS Code 원격 터널 설정" 대화창에 넘긴다** (session_01Ca3kQghjxz54SSerhLgCYK, 집 컴퓨터에서 도는 로컬 세션). `send_message`로 보내는 인수인계에 넣을 것:
+   - Drive 파일 ID·링크, 넣을 폴더(`ML\코랩 코드`), 같은 폴더에 있어야 하는 파일(체크포인트·json)
+   - CFG에서 바꿀 경로(`/content/data/xxx` → `C:/Users/Aragorn_II/Desktop/ML/data/xxx`), 필요한 패키지
+   - 실행 순서(작은 설정으로 먼저 → 본 실행), 예상 시간, 클라우드에서 확인한 것/못 한 것
+   - 끝나면 사용자에게 알려 줄 결과(epoch 로그, 지표 표)
+5. **wandb에 처음부터 기록**한다 (Transformer 땐 빠뜨려서 나중에 모아 올림). 프로젝트 예: transformer-study, ViT는 vit-study
+6. 결과 숫자는 저장소의 `<주제>/results.md`에 기록하고 커밋·push (main이 아닌 작업 브랜치)
+7. 사용자는 결과를 스크린샷으로 보낸다. 노트북은 Ctrl+S로 저장해 출력(로그)을 남기게 안내. "file is newer" 충돌이 나면 Overwrite/Revert 전에 `<이름>_출력.ipynb`로 Save As
+
+## Transformer 공부에서 배운 주의점
+- 이 코드(Post-LN 6층)에서는 **bf16·TF32로 학습하면 fp32보다 훨씬 느리게 배웠다** (외우기 테스트로 확인). mixed precision을 쓰기 전에 짧은 외우기 테스트로 fp32와 비교할 것
+- 큰 학습 전에 **과적합(외우기) 테스트**로 코드가 정상인지 먼저 확인
+- 일부 표본만으로 점수를 재면 크게 틀린다 (NLLB 40문장 21.2 vs 전체 13.1)
+
 ## 데이터 저장 규칙 (집 컴퓨터, Windows)
 
 - 모든 데이터는 C:\Users\Aragorn_II\Desktop\ML\data 아래에 모음
