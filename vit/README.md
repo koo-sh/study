@@ -6,7 +6,8 @@ U-Net, Transformer 다음 단계입니다. Transformer encoder를 이미지에 �
 
 | 파일 | 내용 |
 |---|---|
-| `vit_all_in_one.ipynb` | A~F: ViT-B/16 직접 구현 (patch embedding, CLS, position embedding, Pre-LN block) → torchvision `vit_b_16`과 파라미터 수(86,567,656)·출력 비교<br>G~L: CIFAR-10 처음부터 학습, 작은 ViT vs ResNet-18, 데이터 100% / 10%, wandb |
+| `vit_cifar.ipynb` | **깔끔한 버전 (문제·채점 없음).** ViT 구현 → torchvision과 비교 → 외우기 테스트 → CIFAR-10에서 ViT vs ResNet-18 (100% / 10%) → 결과 json |
+| `vit_all_in_one.ipynb` | 연습문제 버전. A~F: ViT-B/16 직접 구현 (patch embedding, CLS, position embedding, Pre-LN block) → torchvision `vit_b_16`과 파라미터 수(86,567,656)·출력 비교<br>G~L: CIFAR-10 처음부터 학습, 작은 ViT vs ResNet-18, 데이터 100% / 10%, wandb |
 | `solutions/` | 정답 (막혔을 때만) |
 
 ## 푸는 방법
