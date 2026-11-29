@@ -28,6 +28,24 @@
 6. 결과 숫자는 저장소의 `<주제>/results.md`에 기록하고 커밋·push (main이 아닌 작업 브랜치)
 7. 사용자는 결과를 스크린샷으로 보낸다. 노트북은 Ctrl+S로 저장해 출력(로그)을 남기게 안내. "file is newer" 충돌이 나면 Overwrite/Revert 전에 `<이름>_출력.ipynb`로 Save As
 
+## 발표 자료(PPT) 만들기
+- **Artifact의 Slides 타입**으로 만든다 (Artifact `quickstart` intent "slides" → 덱 생성 → `project/deck.json`, `project/deck.css`, `project/slides/<id>.html`). 교수님 발표용, 16:9
+- **이전 발표 자료와 같은 형식**: U-Net(https://claude.ai/artifact/7uBXa5E1gZF1uzBYMhfijS), Transformer(https://claude.ai/artifact/9wxF8F2EQpvmKbwRBuuDtq)
+  - 표지·마지막은 어두운 배경 #1e1e1e, 본문은 밝은 배경 #fafaf8, 강조 주황 #b23b0e, 두 번째 계열 파랑 #1d4ed8
+  - 글꼴: Noto Sans KR(본문), JetBrains Mono(숫자·코드)
+  - 제목은 왼쪽 위 56px + 아래 밑줄, 본문은 왼쪽 표/카드 + 오른쪽 설명 2단, 큰 숫자 슬라이드는 160px 주황 숫자
+  - Transformer 덱의 `deck.css` 클래스(.t .l .r .full .card .card-acc .hcard .big .tb 등)를 재사용하면 같은 모양이 됨
+- **내용은 보고서(`<주제>/report.md`) 기준**. 숫자는 results.md와 맞추고, 확인 안 된 내용은 단정하지 않기 (예: "하드웨어 한계" 대신 실제 확인된 "학습 1회 약 3시간이라 시간·자원 한계")
+- 사용자 선호 (Transformer 덱 피드백):
+  - 구조도는 **논문 그림과 같은 방향**(아래에서 위로)
+  - 실험 슬라이드는 왼쪽 큰 숫자 + 오른쪽 "무엇으로 어떻게 했는지" 표, 예시는 아래에 작게
+  - 원인 찾기·시행착오는 2개씩 묶어 **고민 → 바꾼 것 → 결과 → 판단과 다음 의심** 순서로, 고민의 흐름이 보이게
+  - 단순 검증 표보다 개념 설명(학습 방법 등)을 선호. 요청 없으면 "다음 단계" 슬라이드는 넣지 않음
+  - 슬라이드마다 발표자 노트(한국어 대본)를 넣음. 표지의 날짜 등 모르는 값은 `[발표 날짜]`처럼 남김
+- **사용자가 페이지에서 직접 고친 내용을 지키기**: 수정 전에 해당 슬라이드 파일을 `read`로 다시 읽고 그 위에 고친다 (viewer 상태의 edits 숫자가 늘었으면 바뀐 것)
+- 그림·표가 있는 슬라이드는 클라우드에서 playwright로 렌더링해 넘침·겹침을 확인한 뒤 전달. SVG 안에 글자(`<text>`)는 쓰지 말고 `<p>`를 위에 올림
+- 덱은 비공개로 만들어지므로, 교수님께 보낼 땐 Share 공유 또는 Export(.pptx/PDF)를 안내
+
 ## Transformer 공부에서 배운 주의점
 - 이 코드(Post-LN 6층)의 **외우기 테스트에서는 bf16·TF32가 fp32보다 훨씬 느리게 배웠지만, 실제 70만 쌍 학습 곡선은 처음 10 epoch 동안 bf16과 fp32가 거의 같았다** (5편 vs 5-2편). 5-2편의 향상은 정밀도보다 학습 길이(10→40 epoch) 효과로 보임. 짧은 테스트 결과를 본 학습에 그대로 일반화하지 말 것
 - 큰 학습 전에 **과적합(외우기) 테스트**로 코드가 정상인지 먼저 확인
