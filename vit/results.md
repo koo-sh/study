@@ -54,7 +54,11 @@ wandb 프로젝트: `vit-study`. 집 RTX 5080에서 실행.
 - 한계: 모델 크기가 다름 (ViT-B/16이 ResNet-18의 약 7.7배), 학습 약 3배 느림. 비슷한 크기의 CNN(ResNet-50 등)과 비교는 안 함
 - rollout (vit_ft_full, test 8장 모두 정답): airplane·frog·automobile은 물체에 집중, ship 1장과 airplane은 배경(아래쪽)에도 큼
 
-## wandb run id (vit-study)
+## wandb (vit-study)
+- 리포트: https://forge.coreweave.com/ksh04-gachon-university/vit-study/reports/ViT-공부-정리--VmlldzoxODM4MDgyNw==
+- 남은 run 12개 (quick_test·3 epoch·중단 run 7개는 삭제)
+
+### run id
 - 1편: vit_full x2tn4fr4, resnet_full 3hv35vzi, vit_10pct 2hnnzv2a, resnet_10pct q0e5ai6v
 - 연습문제판: vit_small_full fotnm7by, resnet18_full pka549by, vit_small_10pct ib7gztk1, resnet18_10pct 3pugo3yg
 - 2편 (5 epoch): vit_ft_full 79ed0imn, resnet_ft_full tu5d7412, vit_ft_10pct v82f2pcq, resnet_ft_10pct 4b1czkmx
